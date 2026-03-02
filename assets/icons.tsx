@@ -1,3 +1,4 @@
+import React from 'react'
 import { ViewStyle, View, GestureResponderEvent } from 'react-native'
 // @ts-ignore
 import Email from './icons/dark/email.svg'

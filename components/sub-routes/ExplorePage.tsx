@@ -12,6 +12,13 @@ const ExplorePage = React.memo((props: any) => {
     const appColor = useAppColor()
     const dispatch = useAppDispatch()
     const isFocused = useIsFocused() // added after the tutorial
+    const categories = ['Top Picks', 'Writing', 'Productivity', 'Research', 'Education', 'Programming']
+    const cards = [
+        {title: 'Video GPT by VEED', description: 'Create social-ready videos and scripts quickly with AI prompts.', by: 'By veed.io'},
+        {title: 'Maths Solver', description: 'Step-by-step tutoring for algebra, calculus, and exam prep.', by: 'By studyx.ai'},
+        {title: 'SQL Expert', description: 'Optimize queries, fix joins, and explain execution plans.', by: 'By Dmitry Khanukov'},
+        {title: 'Framework Finder', description: 'Pick the right thinking framework for business and product decisions.', by: 'By Ethan R Mollick'}
+    ]
 
     // Added after the tutorial
     React.useEffect(() => {
@@ -23,129 +30,43 @@ const ExplorePage = React.memo((props: any) => {
 
     return (
         <>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{paddingLeft: 20, paddingTop: 10, flexGrow: 0, backgroundColor: appColor.main_bg}}>
-            <View style={{backgroundColor: appColor.bold_text, paddingHorizontal: 15, marginRight: 10, paddingVertical: 10, borderRadius: 50}}>
-                <Text style={{color: appColor.inverseBlackWhite, fontSize: 18, fontWeight: '500'}}>Top Picks</Text>
-            </View>
-            <View style={{backgroundColor: appColor.line_color, paddingHorizontal: 15, marginRight: 10, paddingVertical: 10, borderRadius: 50}}>
-                <Text style={{color: appColor.bold_text, fontSize: 18, fontWeight: '500'}}>Writing</Text>
-            </View>
-            <View style={{backgroundColor: appColor.line_color, paddingHorizontal: 15, marginRight: 10, paddingVertical: 10, borderRadius: 50}}>
-                <Text style={{color: appColor.bold_text, fontSize: 18, fontWeight: '500'}}>Production</Text>
-            </View>
-            <View style={{backgroundColor: appColor.line_color, paddingHorizontal: 15, marginRight: 10, paddingVertical: 10, borderRadius: 50}}>
-                <Text style={{color: appColor.bold_text, fontSize: 18, fontWeight: '500'}}>Research</Text>
-            </View>
-            <View style={{backgroundColor: appColor.line_color, paddingHorizontal: 15, marginRight: 10, paddingVertical: 10, borderRadius: 50}}>
-                <Text style={{color: appColor.bold_text, fontSize: 18, fontWeight: '500'}}>Productivity</Text>
-            </View>
-            <View style={{backgroundColor: appColor.line_color, paddingHorizontal: 15, marginRight: 10, paddingVertical: 10, borderRadius: 50}}>
-                <Text style={{color: appColor.bold_text, fontSize: 18, fontWeight: '500'}}>Research & Analysis</Text>
-            </View>
-            <View style={{backgroundColor: appColor.line_color, paddingHorizontal: 15, marginRight: 10, paddingVertical: 10, borderRadius: 50}}>
-                <Text style={{color: appColor.bold_text, fontSize: 18, fontWeight: '500'}}>Education</Text>
-            </View>
-            <View style={{backgroundColor: appColor.line_color, paddingHorizontal: 15, marginRight: 10, paddingVertical: 10, borderRadius: 50}}>
-                <Text style={{color: appColor.bold_text, fontSize: 18, fontWeight: '500'}}>Lifestyle</Text>
-            </View>
-            <View style={{backgroundColor: appColor.line_color, paddingHorizontal: 15, marginRight: 10, paddingVertical: 10, borderRadius: 50}}>
-                <Text style={{color: appColor.bold_text, fontSize: 18, fontWeight: '500'}}>Programming</Text>
-            </View>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{paddingLeft: 16, paddingTop: 10, flexGrow: 0, backgroundColor: appColor.main_bg}}>
+            {
+                categories.map((category, index) => (
+                    <View key={category} style={{backgroundColor: index === 0 ? appColor.bold_text : appColor.line_color, paddingHorizontal: 14, marginRight: 10, paddingVertical: 9, borderRadius: 999}}>
+                        <Text style={{color: index === 0 ? appColor.inverseBlackWhite : appColor.bold_text, fontSize: 14, fontWeight: '600'}}>{category}</Text>
+                    </View>
+                ))
+            }
         </ScrollView>
         <CustomView>
 
-            <View style={{padding: 20}}>
+            <View style={{padding: 16}}>
 
-                <View style={{marginBottom: 10}}>
-                    <Text style={{fontSize: 25, fontWeight: '600'}}>Featured</Text>
-                </View>
-                <View style={{marginBottom: 10}}>
-                    <Text style={{fontSize: 18, color: appColor.text_color,}}>Curated top picks from this week</Text>
-                </View>
-                
                 <View style={{marginBottom: 8}}>
-                    <View style={{flexDirection: 'row', alignItems: 'center', padding: 10, backgroundColor: appColor.highlight_bg, borderRadius: 10}}>
-                        <View style={{width: 70, height: 70, margin: 15, borderRadius: 90, backgroundColor: 'lime'}}>
-                        </View>
-                        <View style={{width: '70%'}}>
-                            <View><Text style={{fontSize: 20, marginBottom: 8, fontWeight: 500, color: appColor.bold_text}}>Video GPT by VEED</Text></View>
-                            <View  style={{marginBottom: 8,}}>
-                                <Text style={{ color: appColor.bold_text}}>
-                                    AI Video Maker. Generate videos for social media - YouTube, Instagram, TikTok and ...
-                                </Text>
-                            </View>
-                            <View>
-                                <Text style={{ color: appColor.text_color}}>
-                                    By veed.io
-                                </Text>
-                            </View>
-                        </View>
-                    </View>
-
+                    <Text style={{fontSize: 30, fontWeight: '700', color: appColor.bold_text}}>Featured GPTs</Text>
                 </View>
-                
-                <View  style={{marginBottom: 8}}>
-                    <View style={{flexDirection: 'row', alignItems: 'center', padding: 10, backgroundColor: appColor.highlight_bg, borderRadius: 10}}>
-                        <View style={{width: 70, height: 70, margin: 15, borderRadius: 90, backgroundColor: 'lime'}}>
-                        </View>
-                        <View style={{width: '70%'}}>
-                            <View><Text style={{fontSize: 20, marginBottom: 8, fontWeight: 500, color: appColor.bold_text}}>Maths Solver</Text></View>
-                            <View  style={{marginBottom: 8,}}>
-                                <Text style={{ color: appColor.bold_text}}>
-                                    Your advanced math solver and AI Tutor, offers step-by-step answers, and helps...
-                                </Text>
-                            </View>
-                            <View>
-                                <Text style={{ color: appColor.text_color}}>
-                                    By studyx.ai
-                                </Text>
-                            </View>
-                        </View>
-                    </View>
-
+                <View style={{marginBottom: 18}}>
+                    <Text style={{fontSize: 15, color: appColor.text_color}}>Curated picks for this week, optimized for your workflow.</Text>
                 </View>
-                
-                <View  style={{marginBottom: 8}}>
-                    <View style={{flexDirection: 'row', alignItems: 'center', padding: 10, backgroundColor: appColor.highlight_bg, borderRadius: 10}}>
-                        <View style={{width: 70, height: 70, margin: 15, borderRadius: 90, backgroundColor: 'lime'}}>
-                        </View>
-                        <View style={{width: '70%'}}>
-                            <View><Text style={{fontSize: 20, marginBottom: 8, fontWeight: 500, color: appColor.bold_text}}>SQL Expert</Text></View>
-                            <View  style={{marginBottom: 8,}}>
-                                <Text style={{ color: appColor.bold_text}}>
-                                    SQL expert for optimization and queries.
-                                </Text>
-                            </View>
-                            <View>
-                                <Text style={{ color: appColor.text_color}}>
-                                    By Dmitry Khanukov
-                                </Text>
+                {
+                    cards.map((card, index) => (
+                        <View key={card.title} style={{marginBottom: 10}}>
+                            <View style={{flexDirection: 'row', alignItems: 'center', padding: 14, backgroundColor: appColor.highlight_bg, borderRadius: 16, borderWidth: 1, borderColor: appColor.line_color}}>
+                                <View style={{width: 54, height: 54, marginRight: 14, borderRadius: 16, backgroundColor: index % 2 === 0 ? appColor.secondary : appColor.primary}} />
+                                <View style={{flex: 1}}>
+                                    <View><Text style={{fontSize: 17, marginBottom: 5, fontWeight: '700', color: appColor.bold_text}}>{card.title}</Text></View>
+                                    <View style={{marginBottom: 6}}>
+                                        <Text style={{color: appColor.bold_text, fontSize: 14}}>{card.description}</Text>
+                                    </View>
+                                    <View>
+                                        <Text style={{color: appColor.text_color, fontSize: 13}}>{card.by}</Text>
+                                    </View>
+                                </View>
                             </View>
                         </View>
-                    </View>
-
-                </View>
-
-                <View  style={{marginBottom: 8}}>
-                    <View style={{flexDirection: 'row', alignItems: 'center', padding: 10, backgroundColor: appColor.highlight_bg, borderRadius: 10}}>
-                        <View style={{width: 70, height: 70, margin: 15, borderRadius: 90, backgroundColor: 'lime'}}>
-                        </View>
-                        <View style={{width: '70%'}}>
-                            <View><Text style={{fontSize: 20, marginBottom: 8, fontWeight: 500, color: appColor.bold_text}}>Framework Finder</Text></View>
-                            <View  style={{marginBottom: 8,}}>
-                                <Text style={{ color: appColor.bold_text}}>
-                                    Helps locate and apply frameworks to your problem
-                                </Text>
-                            </View>
-                            <View>
-                                <Text style={{ color: appColor.text_color}}>
-                                    By Ethan R Mollick
-                                </Text>
-                            </View>
-                        </View>
-                    </View>
-
-                </View>
+                    ))
+                }
 
             </View>
         </CustomView>

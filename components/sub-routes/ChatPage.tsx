@@ -1,17 +1,16 @@
 import React from "react";
-import { SafeAreaView, StyleSheet, View, useColorScheme } from "react-native";
-import CustomView from "../../themed/CustomView";
+import { SafeAreaView, StyleSheet, Text, TextInput, View } from "react-native";
 import Icons from "../../assets/icons";
 import useAppColor from "../../themed/appColor";
-import { TextInput } from "react-native-gesture-handler";
 import { MessageBox } from "../../shared/reusables";
 import { useAppDispatch, useAppSelector } from "../../shared/hooks";
 import { setActiveDrawerRoute, updateMessages, updatePromptInput } from "../../shared/rdx-slice";
 import { TMessage } from "../../shared/types";
 import { make_request } from "../../assets/constants";
-import {launchCamera, launchImageLibrary} from 'react-native-image-picker'
+import { launchImageLibrary } from 'react-native-image-picker'
 import { pick, types } from 'react-native-document-picker'
 import { useIsFocused } from "@react-navigation/native"; // added after the tutorial
+import { ScrollView } from "react-native-gesture-handler";
 
 const ChatPage = React.memo((props: any) => {
     const appColor = useAppColor();
@@ -20,8 +19,6 @@ const ChatPage = React.memo((props: any) => {
     const [main_icons_hidden, set_main_icons_hidden] = React.useState<boolean>(false);
     const [showExpandBtn, setShowExpandBtn] = React.useState<boolean>(false);
     const conversation = useAppSelector(state => state.main.messages);
-    const app_color_mode = useAppSelector(state => state.main.app_mode);
-    const system_color_mode = useColorScheme() || 'light'
     const dispatch = useAppDispatch()
     const isFocused = useIsFocused() // added after the tutorial
 
@@ -105,49 +102,53 @@ const ChatPage = React.memo((props: any) => {
     }, [isFocused])
 
     return (
-        <SafeAreaView style={{backgroundColor: appColor.main_bg}}>
-            <View style={{height: '100%', width: '100%', paddingTop: 10}}>
+        <SafeAreaView style={{backgroundColor: appColor.main_bg, flex: 1}}>
+            <View style={{height: '100%', width: '100%', paddingTop: 6}}>
                 {
                     conversation.length > 0 ?
-                    <View style={{flex: 1, flexShrink: 0, backgroundColor: 'green'}}>
-                        <CustomView style={{paddingHorizontal: 20}}>
+                    <View style={{flex: 1, flexShrink: 0}}>
+                        <ScrollView style={{paddingHorizontal: 18}} contentContainerStyle={{paddingBottom: 18}}>
                             {
                                 conversation.map(message => <MessageBox message={message.content} sender={message.sender} />)
                             }
-                        </CustomView>
+                        </ScrollView>
                     </View>:
-                    <View style={{flex: 1, alignItems: 'center', justifyContent: 'center'}}>
-                        <View style={{borderRadius: 50, padding: 10, backgroundColor: appColor.bold_text }}>
-                            <Icons.OpenAIIcon mode={(app_color_mode == "system" ? system_color_mode : app_color_mode) == "dark" ? "light" : "dark"} style={{width: 30, height: 30}} />
+                    <View style={{flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20}}>
+                        <View style={{width: '100%', backgroundColor: appColor.highlight_bg, borderRadius: 20, padding: 22, borderWidth: 1, borderColor: appColor.line_color}}>
+                            <View style={{borderRadius: 50, padding: 10, backgroundColor: appColor.line_color, alignSelf: 'flex-start'}}>
+                                <Icons.OpenAIIcon mode="light" style={{width: 30, height: 30}} />
+                            </View>
+                            <Text style={{fontSize: 28, fontWeight: '700', color: appColor.bold_text, marginTop: 16}}>What can I help with?</Text>
+                            <Text style={{fontSize: 15, color: appColor.text_color, marginTop: 8, lineHeight: 22}}>Ask anything, upload a file, or start with a photo for quick analysis.</Text>
                         </View>
-                        
                     </View>
                 }
 
 
 
                 {/* text input container */}
-                <View style={[styles.text_box_container, {paddingTop: 10}]}>
-                    <View style={{flexDirection: 'row', flexShrink: 1, marginRight: 20, alignItems: 'center'}}>
+                <View style={[styles.text_box_container, {borderTopColor: appColor.line_color, backgroundColor: appColor.page_modal_bg}]}>
+                    <View style={{flexDirection: 'row', alignItems: 'center', marginBottom: 12}}>
                         {
                             main_icons_hidden ?
-                            <View style={{width: 35, height: 35, marginBottom: 2, backgroundColor: appColor.line_color, borderRadius: 50, alignItems: 'center', justifyContent: 'center'}}>
+                            <View style={{width: 36, height: 36, marginBottom: 2, backgroundColor: appColor.line_color, borderRadius: 50, alignItems: 'center', justifyContent: 'center'}}>
                                 <Icons.PlusIcon style={{width: 25, height: 25}} />
                             </View>:
                             <>
-                                <Icons.CameraIcon onPress={() => props.navigation.navigate('Camera')} style={{width: 35, height: 35}} />
-                                <Icons.ImageIcon onPress={handleLaunchImageLibrary} style={{width: 25, height: 25, marginLeft: 10}} />
-                                <Icons.FolderIcon onPress={handlePickDocument} style={{width: 25, height: 25, marginLeft: 15}} />
+                                <Icons.CameraIcon onPress={() => props.navigation.navigate('Camera')} style={{width: 30, height: 30}} />
+                                <Icons.ImageIcon onPress={handleLaunchImageLibrary} style={{width: 24, height: 24, marginLeft: 16}} />
+                                <Icons.FolderIcon onPress={handlePickDocument} style={{width: 24, height: 24, marginLeft: 16}} />
                             </>
                         }
                     </View>
-                    <View style={{flex: 1, flexShrink: 0, position: 'relative', justifyContent: 'flex-end'}}>
+
+                    <View style={{flexDirection: 'row', alignItems: 'flex-end'}}>
                         <TextInput
                             multiline
-                            style={[styles.text_input, {borderWidth: 1, borderColor: appColor.line_color, color: appColor.inverseWhiteBlack}]}
+                            style={[styles.text_input, {borderWidth: 1, borderColor: appColor.line_color, color: appColor.inverseWhiteBlack, backgroundColor: appColor.highlight_bg}]}
                             placeholder="Message"
+                            placeholderTextColor={appColor.text_color}
                             defaultValue={prompt}
-                            placeholderTextColor={appColor.line_color}
                             onLayout={handleInputLayout}
                             onChangeText={(text) => {
                                 dispatch(updatePromptInput(text))
@@ -162,23 +163,24 @@ const ChatPage = React.memo((props: any) => {
                         />
                         {
                             !main_icons_hidden && 
-                            <View style={{position: 'absolute', right: 10, opacity: .6, bottom: 10}}>
-                                <Icons.MicIcon style={{width: 25, height: 25, }} />
+                            <View style={{position: 'absolute', right: 14, opacity: .6, bottom: 11}}>
+                                <Icons.MicIcon style={{width: 20, height: 20}} />
                             </View>
                         }
-                        
-                    </View>
-                    <View  style={{flexShrink: 1, marginLeft: 20, marginBottom: 8,}}>
-                        
+
                         {
                             main_icons_hidden ?
-                            <Icons.ArrowUpIcon onPress={handleSubmitPrompt} style={{width: 25, height: 25}} />:
-                            <Icons.HeadsetIcon style={{width: 25, height: 25}} />
+                            <View style={{marginLeft: 14, marginBottom: 6}}>
+                                <Icons.ArrowUpIcon onPress={handleSubmitPrompt} style={{width: 25, height: 25}} />
+                            </View>:
+                            <View style={{marginLeft: 14, marginBottom: 6}}>
+                                <Icons.HeadsetIcon style={{width: 25, height: 25}} />
+                            </View>
                         }
                     </View>
 
                     {
-                        showExpandBtn && <Icons.ExpandIcon onPress={handleOpenExpandInput} style={{width: 25, height: 25, position: 'absolute', top: 0, right: 20}} />
+                        showExpandBtn && <Icons.ExpandIcon onPress={handleOpenExpandInput} style={{width: 25, height: 25, position: 'absolute', top: 12, right: 18}} />
                     }
 
                 </View>
@@ -190,21 +192,22 @@ const ChatPage = React.memo((props: any) => {
 const styles = StyleSheet.create({
     text_input: {
         minHeight: 40,
-        borderRadius: 20,
-        width: '100%',
+        borderRadius: 18,
+        flex: 1,
         paddingHorizontal: 14,
-        fontSize: 20,
+        paddingVertical: 10,
+        fontSize: 17,
         maxHeight: 220
     },
     text_box_container: {
-        width: '100%', 
-        flexShrink: 0, 
-        alignItems: 'flex-end', 
-        flexDirection: 'row', 
-        justifyContent: 'space-between', 
-        paddingHorizontal: 20,
+        width: '100%',
+        flexShrink: 0,
+        paddingHorizontal: 14,
+        paddingTop: 14,
+        paddingBottom: 10,
+        borderTopWidth: 1,
         position: 'relative',
-        overflow: 'hidden'
+        overflow: 'hidden',
     }
 })
 

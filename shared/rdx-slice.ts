@@ -5,7 +5,7 @@ import { IMainState, TColorMode, TMessage } from './types'
 
 // Define the initial state using that type
 const initialState: IMainState = {
-    app_mode: 'light',
+  app_mode: 'dark',
     messages: [],
     active_drawer_route: "",
     prompt_input: ""
